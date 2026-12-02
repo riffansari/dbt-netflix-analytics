@@ -1,0 +1,30 @@
+name: dbt CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+  dbt-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt
+        run: pip install dbt-snowflake==2.0.13
+
+      - name: Install dbt packages
+        run: dbt deps
+
+      - name: Validate dbt project
+        run: dbt parse

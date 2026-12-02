@@ -49,6 +49,7 @@ models:
         tests:
           - not_null
           - relationships:
+             arguments:
               to: ref('dim_movies')
               field: movie_id
       - name: rating
@@ -58,7 +59,7 @@ models:
       - name: rating_timestamp
         description: Unix timestamp when the rating was made
 
-  - name: fct_genome_scores
+  - name: fct_genome_score
     description: Fact table of relevance scores per movie and tag
     columns:
       - name: movie_id
