@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dbt
-        run: pip install dbt-snowflake==2.0.13
+        run: pip install dbt-snowflake
 
       - name: Install dbt packages
         run: dbt deps
