@@ -26,5 +26,23 @@ jobs:
       - name: Install dbt packages
         run: dbt deps
 
+      - name: Create temporary dbt profile
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml << 'EOF'
+          netflix:
+            target: dev
+            outputs:
+              dev:
+                type: snowflake
+                account: dummy
+                user: dummy
+                password: dummy
+                role: dummy
+                database: dummy
+                warehouse: dummy
+                schema: dummy
+                threads: 1
+          EOF
       - name: Validate dbt project
         run: dbt parse
