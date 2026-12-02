@@ -371,3 +371,11 @@ Potential areas for further development include:
 ---
 
 **Project Focus:** Analytics Engineering | Snowflake | dbt Core | SQL | Data Modeling
+
+## CI/CD
+
+This project uses GitHub Actions to validate the dbt project automatically.
+
+The CI workflow runs:
+- dbt dependencies installation
+- dbt project parsing
